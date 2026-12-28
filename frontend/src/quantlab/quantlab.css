@@ -1,0 +1,1035 @@
+/* QuantLab 精细查询样式（自动加 .ql-scope 作用域，源文件 quant-stack/frontend/src/styles.css） */
+.ql-scope{
+  --bg:#f6f2ea;--panel:#fffcf6;--panel2:#f3eee4;--line:#e4dccd;--line2:#d6ccba;
+  --txt:#241f1a;--sub:#6b6259;--muted:#8a8178;
+  --up:#d70015;--down:#1a7f37;--accent:#94661b;--cyan:#0071e3;--amber:#c25e00;
+}
+.ql-scope *{box-sizing:border-box;margin:0;padding:0}
+.ql-scope{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--txt);font-size:15px;overflow:hidden}
+.ql-scope .app{display:flex;flex-direction:column;height:100vh}
+
+.ql-scope .topbar{height:52px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0}
+.ql-scope .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800}
+.ql-scope .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--amber));display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.ql-scope .logo span{background:linear-gradient(90deg,var(--accent),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ql-scope .top-tag{font-size:12px;color:var(--cyan);border:1px solid rgba(0,113,227,.35);padding:2px 8px;border-radius:4px}
+.ql-scope .api-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.ql-scope .api-status .dot{width:6px;height:6px;background:var(--down);border-radius:50%;box-shadow:0 0 8px var(--down)}
+.ql-scope .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#c25e00,#d70015);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+
+.ql-scope .main{display:flex;flex:1;overflow:hidden}
+.ql-scope .sidebar{width:200px;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;overflow-y:auto;flex-shrink:0}
+.ql-scope .side-title{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:0 8px 10px}
+.ql-scope .stock-item{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:3px;transition:.15s}
+.ql-scope .stock-item:hover{background:var(--panel2)}
+.ql-scope .stock-item.active{background:rgba(148,102,27,.14);border-left:2px solid var(--accent)}
+.ql-scope .stock-item .info{display:flex;flex-direction:column;gap:2px}
+.ql-scope .stock-item .nm{font-size:14px;font-weight:600}
+.ql-scope .stock-item .cd{font-size:12px;color:var(--muted);font-family:monospace}
+.ql-scope .stock-item .px{text-align:right}
+.ql-scope .stock-item .pr{font-size:14px;font-family:monospace;font-weight:600}
+.ql-scope .stock-item .ch{font-size:12px;font-family:monospace}
+.ql-scope .up{color:var(--up)!important}.ql-scope .down{color:var(--down)!important}
+.ql-scope .source-box{margin:0 4px;padding:12px;background:var(--panel2);border-radius:8px;font-size:13px;color:var(--sub);line-height:1.6}
+.ql-scope .source-box small{color:var(--muted);font-size:12px;padding-left:14px}
+.ql-scope .src-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.ql-scope .src-dot.cyan{background:var(--cyan)}.ql-scope .src-dot.blue{background:var(--accent)}
+.ql-scope .snapshot-time{font-size:11px;color:var(--muted);text-align:center;margin-top:12px;font-family:monospace}
+.ql-scope .side-title{display:flex;align-items:center;justify-content:space-between}
+.ql-scope .side-refresh{background:none;border:1px solid var(--line);color:var(--sub);width:22px;height:22px;border-radius:6px;cursor:pointer;font-size:17px;line-height:1;transition:.15s}
+.ql-scope .side-refresh:hover:not(:disabled){background:var(--accent);color:#fff;border-color:var(--accent)}
+.ql-scope .side-refresh:disabled{opacity:.5;cursor:wait}
+.ql-scope .stock-item{position:relative}
+.ql-scope .stock-del{display:none;position:absolute;right:2px;top:50%;transform:translateY(-50%);background:rgba(215,0,21,.9);border:none;color:#fff;width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:16px;line-height:16px;padding:0}
+.ql-scope .stock-item:hover .stock-del{display:block}
+.ql-scope .add-stock{display:flex;gap:5px;margin:10px 2px 0}
+.ql-scope .add-stock input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:7px 8px;color:var(--text);font-size:13px;font-family:monospace;outline:none}
+.ql-scope .add-stock input:focus{border-color:var(--accent)}
+.ql-scope .add-stock input::placeholder{color:var(--muted)}
+.ql-scope .add-stock button{background:var(--accent);border:none;color:#fff;border-radius:7px;padding:0 10px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.ql-scope .add-stock button:disabled{opacity:.6;cursor:wait}
+
+.ql-scope .content{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.ql-scope .toolbar{height:46px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:14px;flex-shrink:0;flex-wrap:wrap}
+.ql-scope .sym-title{display:flex;align-items:baseline;gap:10px}
+.ql-scope .sym-title .nm{font-size:19px;font-weight:700}
+.ql-scope .sym-title .cd{font-size:13px;color:var(--muted);font-family:monospace}
+.ql-scope .quote{display:flex;align-items:baseline;gap:8px}
+.ql-scope .quote .p{font-size:22px;font-weight:800;font-family:monospace}
+.ql-scope .quote .c{font-size:14px;font-family:monospace}
+.ql-scope .tool-sep{width:1px;height:20px;background:var(--line2)}
+.ql-scope .periods{display:flex;gap:2px;background:var(--bg);border-radius:7px;padding:2px}
+.ql-scope .periods button{background:none;border:none;color:var(--sub);padding:4px 9px;border-radius:5px;cursor:pointer;font-size:13px;font-family:inherit}
+.ql-scope .periods button.active{background:var(--panel2);color:var(--txt)}
+.ql-scope .tool-btn{background:var(--panel2);border:1px solid var(--line2);color:var(--sub);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit}
+.ql-scope .tool-btn.on{background:rgba(148,102,27,.16);border-color:var(--accent);color:var(--accent)}
+
+.ql-scope .chart-area{flex:1;padding:8px;min-height:0;background:var(--panel);margin:8px;border-radius:10px;border:1px solid var(--line)}
+.ql-scope .chart-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted)}
+
+.ql-scope .bottom{height:520px;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-shrink:0}
+.ql-scope .btabs{width:112px;background:var(--bg);border-right:1px solid var(--line);padding:8px 0;flex-shrink:0;overflow-y:auto}
+.ql-scope .btab{padding:8px 12px;color:var(--muted);font-size:13.5px;cursor:pointer;border-left:2px solid transparent;white-space:nowrap}
+.ql-scope .btab:hover{color:var(--txt)}
+.ql-scope .btab.active{color:var(--accent);border-left-color:var(--accent);background:rgba(148,102,27,.08);font-weight:600}
+.ql-scope .btab.cyan{color:var(--cyan)}
+.ql-scope .bcontent{flex:1;padding:14px 18px;overflow-y:auto;min-width:0}
+
+.ql-scope .panel-content{height:100%}
+.ql-scope .control-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ql-scope .ifind-title{font-size:16px;color:var(--cyan);font-weight:600}
+.ql-scope .sel,.ql-scope .param input{background:var(--bg);border:1px solid var(--line2);color:var(--txt);padding:6px 10px;border-radius:6px;font-size:13px;font-family:inherit}
+.ql-scope .param{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.ql-scope .param input{width:52px;text-align:center;font-family:monospace}
+.ql-scope .btn-primary{background:linear-gradient(135deg,var(--accent),#b0863a);border:none;color:#fff;padding:7px 16px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit}
+.ql-scope .btn-primary:disabled{opacity:.6}
+.ql-scope .btn-outline{background:none;border:1px solid var(--cyan);color:var(--cyan);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit}
+.ql-scope .api-badge{font-size:12px;color:var(--down);background:rgba(26,127,55,.1);padding:2px 8px;border-radius:4px;font-family:monospace}
+.ql-scope .snapshot{font-size:12px;color:var(--muted);font-family:monospace}
+
+.ql-scope .metric-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ql-scope .metric{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.ql-scope .metric .k{font-size:12px;color:var(--muted);margin-bottom:5px}
+.ql-scope .metric .v{font-size:18px;font-weight:800;font-family:monospace}
+.ql-scope .sub-tabs{display:flex;gap:6px;margin:12px 0}
+.ql-scope .sub-tabs button{background:none;border:none;color:var(--muted);padding:5px 12px;cursor:pointer;font-size:13px;font-family:inherit;border-radius:5px}
+.ql-scope .sub-tabs button.active{background:var(--panel2);color:var(--accent)}
+.ql-scope .dual-chart{display:flex;gap:12px;height:130px}
+.ql-scope .mini-chart{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+
+.ql-scope .data-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ql-scope .data-table th{color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:500}
+.ql-scope .data-table td{padding:8px 10px;border-bottom:1px solid var(--line);font-family:monospace}
+.ql-scope .data-table td.nm{font-family:inherit;font-weight:600}
+.ql-scope .badge{font-size:12px;padding:2px 8px;border-radius:4px;font-family:inherit}
+.ql-scope .badge.b{background:rgba(215,0,21,.14);color:var(--up)}
+.ql-scope .badge.s{background:rgba(26,127,55,.14);color:var(--down)}
+.ql-scope .empty-hint{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:14px}
+.ql-scope .foot-note{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.7}
+
+.ql-scope .ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ql-scope .ai-card{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:13px}
+.ql-scope .ai-card h4{font-size:14px;color:var(--cyan);margin-bottom:8px}
+.ql-scope .ai-card p{font-size:13px;color:var(--sub);line-height:1.7}
+.ql-scope .ai-card .kv{display:flex;gap:12px;margin-top:9px;font-size:12px;flex-wrap:wrap}
+.ql-scope .ai-card .kv b{font-family:monospace;font-size:14px}
+.ql-scope .chip-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.ql-scope .chip{font-size:12px;padding:3px 8px;border-radius:4px;background:rgba(148,102,27,.13);color:#94661b}
+.ql-scope .alert-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--panel2);border-radius:7px;margin-bottom:7px;font-size:13.5px}
+.ql-scope .alert-item .cond{color:var(--sub);font-family:monospace}
+.ql-scope .toggle{width:34px;height:18px;background:var(--line2);border-radius:10px;position:relative;cursor:pointer}
+.ql-scope .toggle::after{content:"";position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px}
+.ql-scope .toggle.on{background:var(--accent)}.ql-scope .toggle.on::after{left:18px}
+
+.ql-scope .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--txt);padding:10px 20px;border-radius:9px;font-size:14px;z-index:99;box-shadow:0 8px 30px rgba(60,45,25,.2)}
+
+/* ===== 多指标共振 ===== */
+.ql-scope .resonance-card{display:flex;gap:18px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.ql-scope .res-left{min-width:150px;border-right:1px solid var(--line);padding-right:16px;flex-shrink:0}
+.ql-scope .res-title{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.ql-scope .res-score{font-size:32px;font-weight:800;font-family:monospace;line-height:1.2;margin:2px 0}
+.ql-scope .res-unit{font-size:15px;color:var(--muted);font-weight:400}
+.ql-scope .res-stance{font-size:15px;font-weight:700}
+.ql-scope .res-meta{font-size:12px;color:var(--muted);margin-top:6px}
+.ql-scope .res-right{flex:1;min-width:0}
+.ql-scope .res-gauge{margin-bottom:9px}
+.ql-scope .gauge-track{height:9px;background:linear-gradient(90deg,rgba(26,127,55,.25),rgba(194,94,0,.15),rgba(215,0,21,.25));border-radius:5px;position:relative;overflow:hidden}
+.ql-scope .gauge-center{position:absolute;left:50%;top:-2px;width:1px;height:13px;background:var(--muted)}
+.ql-scope .gauge-fill{position:absolute;top:0;height:9px;border-radius:5px;transition:.3s}
+.ql-scope .gauge-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;font-family:monospace}
+.ql-scope .res-dim-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.ql-scope .dim-tab{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);color:var(--sub);
+  padding:4px 9px;border-radius:6px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+.ql-scope .dim-tab:hover{border-color:var(--line2);color:var(--txt)}
+.ql-scope .dim-tab.active{background:rgba(148,102,27,.12);border-color:var(--accent);color:var(--txt);font-weight:600}
+.ql-scope .dim-tab .rd-dot{position:static;width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.ql-scope .dim-tab .rd-sig{font-size:11.5px;font-weight:400}
+
+.ql-scope .explain-box{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:8px;padding:9px 13px;margin-bottom:8px}
+.ql-scope .ex-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ql-scope .ex-dim{font-size:14px;font-weight:700;color:var(--cyan)}
+.ql-scope .ex-sig{font-size:12px;font-weight:600}
+.ql-scope .ex-weight{font-size:11.5px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:4px}
+.ql-scope .ex-hint{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.ql-scope .ex-row{display:flex;gap:9px;margin-bottom:6px;align-items:flex-start}
+.ql-scope .ex-row:last-child{margin-bottom:0}
+.ql-scope .ex-tag{flex-shrink:0;width:74px;font-size:11.5px;color:var(--sub);background:var(--bg);border:1px solid var(--line);
+  padding:2px 0;border-radius:4px;text-align:center;margin-top:1px}
+.ql-scope .ex-tag.why{color:#c25e00;border-color:rgba(194,94,0,.3)}
+.ql-scope .ex-tag.meaning{color:var(--cyan);border-color:rgba(0,113,227,.3)}
+.ql-scope .ex-text{flex:1;font-size:13px;color:var(--txt);line-height:1.65}
+.ql-scope .res-detail{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px 7px 18px;font-size:12.5px}
+.ql-scope .rd-dot{position:absolute;left:7px;top:10px;width:6px;height:6px;border-radius:50%}
+.ql-scope .rd-dot.bull{background:var(--up)}.ql-scope .rd-dot.bear{background:var(--down)}.ql-scope .rd-dot.neutral{background:var(--muted)}
+.ql-scope .rd-dim{color:var(--sub);font-weight:600}
+.ql-scope .rd-sig{float:right;font-size:11px}
+.ql-scope .rd-text{color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:3px}
+.ql-scope .ind-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.ql-scope .ind-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.ql-scope .ind-tabs{display:flex;gap:3px;background:var(--bg);border-radius:6px;padding:2px}
+.ql-scope .ind-tabs button{background:none;border:none;color:var(--sub);padding:4px 9px;border-radius:5px;cursor:pointer;font-size:12px;font-family:inherit}
+.ql-scope .ind-tabs button.active{background:var(--panel2);color:var(--accent)}
+.ql-scope .ind-chart{height:170px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+
+/* ===== 量价换手 ===== */
+.ql-scope .vp-top{display:flex;gap:10px;margin-bottom:10px}
+.ql-scope .vp-metric{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:120px}
+.ql-scope .vp-metric.wide{flex:1}
+.ql-scope .vpm-k{font-size:12px;color:var(--muted)}
+.ql-scope .vpm-v{font-size:22px;font-weight:800;font-family:monospace;margin:2px 0}
+.ql-scope .vpm-sub{font-size:12px;color:var(--sub)}
+.ql-scope .vp-body{display:flex;gap:12px;height:230px}
+.ql-scope .vp-chart{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+.ql-scope .vp-side{width:210px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-y:auto;flex-shrink:0}
+.ql-scope .vp-side-title{font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:8px}
+.ql-scope .vp-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px}
+.ql-scope .vp-bar-label{width:56px;color:var(--sub);flex-shrink:0}
+.ql-scope .vp-bar-track{flex:1;height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.ql-scope .vp-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--amber));border-radius:4px}
+.ql-scope .vp-bar-num{width:16px;text-align:right;color:var(--sub);font-family:monospace}
+.ql-scope .vp-tip{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+
+/* ===== 筹码峰 ===== */
+.ql-scope .chip-top{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ql-scope .chip-metric{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:92px}
+.ql-scope .cm-k{font-size:12px;color:var(--muted)}
+.ql-scope .cm-v{font-size:19px;font-weight:800;font-family:monospace;margin-top:2px}
+.ql-scope .cm-v.sm{font-size:14px}
+.ql-scope .chip-body{display:flex;gap:12px;height:250px}
+.ql-scope .chip-chart{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+.ql-scope .chip-side{width:300px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-y:auto;flex-shrink:0}
+.ql-scope .chip-legend{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub);margin-bottom:10px}
+.ql-scope .chip-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ql-scope .chip-read-title{font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:5px}
+.ql-scope .chip-read p{font-size:12.5px;color:var(--sub);line-height:1.65;margin-bottom:5px}
+.ql-scope .chip-read p b{color:var(--txt)}
+.ql-scope .chip-read{margin-bottom:10px}
+.ql-scope .chip-read:last-child{margin-bottom:0}
+.ql-scope .chip-tip{font-size:11px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+
+@media(max-width:1100px){.ql-scope .ai-grid{grid-template-columns:repeat(2,1fr)}.ql-scope .metric-grid{grid-template-columns:repeat(3,1fr)}.ql-scope .sidebar{width:170px}.ql-scope .res-detail-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.ql-scope .ai-grid{grid-template-columns:1fr}.ql-scope .dual-chart{flex-direction:column}.ql-scope .sidebar{display:none}.ql-scope .resonance-card{flex-direction:column}.ql-scope .vp-body,.ql-scope .chip-body{flex-direction:column;height:auto}.ql-scope .ex-row{flex-direction:column;gap:3px}.ql-scope .ex-tag{width:auto;align-self:flex-start;padding:2px 8px}.ql-scope .vp-side,.ql-scope .chip-side{width:100%}}
+
+/* ===== 实时AI解读 ===== */
+.ql-scope .live-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--down);border:1px solid rgba(26,127,55,.35);padding:3px 9px;border-radius:20px}
+.ql-scope .live-dot{width:6px;height:6px;border-radius:50%;background:var(--down);box-shadow:0 0 7px var(--down);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.ql-scope .ail-headline{display:flex;gap:16px;align-items:center;background:linear-gradient(100deg,rgba(148,102,27,.1),rgba(0,113,227,.05));border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.ql-scope .ail-score{text-align:center;flex-shrink:0;min-width:64px}
+.ql-scope .ail-score-num{font-size:32px;font-weight:800;font-family:monospace;line-height:1}
+.ql-scope .ail-score-label{font-size:11.5px;color:var(--muted);margin-top:3px}
+.ql-scope .ail-headline-text{flex:1;min-width:0}
+.ql-scope .ail-stance{font-size:14px;font-weight:700;margin-bottom:3px}
+.ql-scope .ail-headline-text p{font-size:13.5px;color:var(--sub);line-height:1.6}
+.ql-scope .ail-sections{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ql-scope .ail-sec{background:var(--panel2);border:1px solid var(--line);border-left:3px solid;border-radius:8px;padding:10px 12px}
+.ql-scope .ail-sec-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.ql-scope .ail-sec-p{font-size:13px;color:var(--txt);line-height:1.65;margin-bottom:7px}
+.ql-scope .ail-bullet{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:4px;padding-left:2px}
+.ql-scope .ail-bridge{margin-top:12px;background:rgba(137,68,171,.08);border:1px solid rgba(137,68,171,.3);border-radius:8px;padding:10px 13px;display:flex;gap:10px;align-items:flex-start}
+.ql-scope .ail-bridge-txt{font-size:12.5px;color:var(--sub);line-height:1.65}
+.ql-scope .ail-bridge-txt b{display:block;color:#8944ab;font-size:13.5px;margin-bottom:3px}
+
+/* ===== 大模型解读 ===== */
+.ql-scope .llm-note{font-size:11.5px;color:var(--muted);margin-left:auto}
+.ql-scope .llm-config{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:12px}
+.ql-scope .llm-config-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ql-scope .llm-field{display:flex;flex-direction:column;gap:4px}
+.ql-scope .llm-field.wide{grid-column:1/-1}
+.ql-scope .llm-field span{font-size:12px;color:var(--muted)}
+.ql-scope .llm-actions{margin-top:11px;display:flex;gap:8px}
+.ql-scope .llm-ask-row{display:flex;gap:8px;margin-bottom:12px}
+.ql-scope .llm-error{font-size:12.5px;color:var(--up);background:rgba(215,0,21,.08);border:1px solid rgba(215,0,21,.3);border-radius:7px;padding:9px 12px;margin-bottom:10px;line-height:1.6}
+.ql-scope .llm-answer{background:var(--panel2);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.ql-scope .llm-answer-head{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--line)}
+.ql-scope .llm-answer-head .chip-read-title{margin:0}
+.ql-scope .llm-mode{font-size:11.5px;padding:2px 8px;border-radius:20px;background:rgba(148,102,27,.15);color:#94661b}
+.ql-scope .llm-mode.llm{background:rgba(26,127,55,.15);color:var(--down)}
+.ql-scope .llm-mode.fallback{background:rgba(194,94,0,.15);color:#c25e00}
+.ql-scope .llm-answer-body{padding:12px 14px;font-size:13.5px;color:var(--txt);line-height:1.85;white-space:pre-wrap;max-height:340px;overflow-y:auto}
+.ql-scope .llm-empty{font-size:13px;color:var(--muted);line-height:1.8;background:var(--bg);border:1px dashed var(--line2);border-radius:8px;padding:18px;text-align:center}
+
+/* ===== 主力筹码推断 ===== */
+.ql-scope .mf-block{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.ql-scope .mf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.ql-scope .mf-head .chip-read-title{margin:0}
+.ql-scope .mf-behavior{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.ql-scope .mf-behavior.bull{background:rgba(215,0,21,.14);color:var(--up)}
+.ql-scope .mf-behavior.bear,.ql-scope .mf-behavior.risk{background:rgba(26,127,55,.14);color:var(--down)}
+.ql-scope .mf-behavior.neutral{background:rgba(107,98,89,.14);color:var(--sub)}
+.ql-scope .mf-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.ql-scope .mf-metric{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.ql-scope .mf-explain{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+@media(max-width:1100px){.ql-scope .mf-grid{grid-template-columns:repeat(3,1fr)}.ql-scope .ail-sections{grid-template-columns:1fr}}
+@media(max-width:700px){.ql-scope .mf-grid{grid-template-columns:repeat(2,1fr)}.ql-scope .mf-explain{grid-template-columns:1fr}.ql-scope .ail-headline{flex-direction:column;align-items:flex-start}.ql-scope .llm-config-grid{grid-template-columns:1fr}}
+
+/* ===== 筹码峰型研究 ===== */
+.ql-scope .peak-block{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.ql-scope .peak-block .mf-head{gap:8px;flex-wrap:wrap}
+.ql-scope .peak-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ql-scope .peak-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(137,68,171,.14);color:#8944ab}
+.ql-scope .peak-badge.single{background:rgba(0,113,227,.14);color:#0071e3}
+.ql-scope .peak-badge.double{background:rgba(148,102,27,.16);color:#94661b}
+.ql-scope .peak-pattern{font-size:11.5px;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+.ql-scope .peak-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.ql-scope .peak-metric{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.ql-scope .peak-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:10px}
+.ql-scope .peak-card{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.ql-scope .peak-card.main{border-color:rgba(137,68,171,.45);background:rgba(137,68,171,.05)}
+.ql-scope .pc-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.ql-scope .pc-rank{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--panel2);color:var(--sub)}
+.ql-scope .peak-card.main .pc-rank{background:rgba(137,68,171,.15);color:#8944ab}
+.ql-scope .pc-price{font-size:15px;font-weight:800;font-family:monospace}
+.ql-scope .pc-side{font-size:10.5px;padding:1px 6px;border-radius:4px;margin-left:auto}
+.ql-scope .pc-side.profit{color:var(--up);background:rgba(215,0,21,.10)}
+.ql-scope .pc-side.trapped{color:var(--down);background:rgba(26,127,55,.10)}
+.ql-scope .pc-side.near{color:#c25e00;background:rgba(194,94,0,.12)}
+.ql-scope .pc-bar{height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-bottom:5px}
+.ql-scope .pc-bar i{display:block;height:100%;background:linear-gradient(90deg,#8944ab,#c25e00);border-radius:3px}
+.ql-scope .pc-meta{font-size:11px;color:var(--muted);line-height:1.5}
+.ql-scope .peak-mig{display:flex;gap:8px;align-items:baseline;font-size:12px;color:var(--sub);line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin-bottom:9px}
+.ql-scope .peak-mig-k{flex-shrink:0;font-size:11px;font-weight:700;color:#8944ab}
+@media(max-width:1100px){.ql-scope .peak-metrics{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.ql-scope .peak-metrics{grid-template-columns:repeat(2,1fr)}.ql-scope .peak-list{grid-template-columns:1fr}}
+
+/* ===== 量价实战研判 ===== */
+.ql-scope .vp-strategy{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.ql-scope .vps-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ql-scope .vps-head .chip-read-title{margin:0}
+.ql-scope .vps-tags{display:flex;gap:5px;flex-wrap:wrap}
+.ql-scope .vps-tag{font-size:11.5px;padding:2px 8px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+.ql-scope .vps-situation{font-size:13px;color:var(--txt);line-height:1.7;background:var(--bg);border-radius:7px;padding:9px 11px;margin-bottom:10px}
+.ql-scope .vps-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ql-scope .vps-col{min-width:0}
+.ql-scope .vps-col-title{font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:6px}
+.ql-scope .vps-cause{margin-bottom:7px;padding-left:9px;border-left:2px solid var(--line2)}
+.ql-scope .vps-cause-t{font-size:12.5px;color:var(--txt);font-weight:600;margin-bottom:2px}
+.ql-scope .vps-cause-x{font-size:12px;color:var(--sub);line-height:1.6}
+.ql-scope .vps-col.advice{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+.ql-scope .vps-action{font-size:16px;font-weight:800;margin-bottom:8px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.ql-scope .vps-size{font-size:11.5px;font-weight:500;color:var(--muted);padding:2px 7px;border-radius:4px;background:var(--panel2)}
+.ql-scope .vps-adv-row{display:flex;gap:7px;margin-bottom:5px;align-items:flex-start}
+.ql-scope .vps-adv-k{flex-shrink:0;width:52px;font-size:11.5px;padding:2px 0;text-align:center;border-radius:4px}
+.ql-scope .vps-adv-k.buy{color:var(--up);background:rgba(215,0,21,.12)}
+.ql-scope .vps-adv-k.stop{color:#c25e00;background:rgba(194,94,0,.12)}
+.ql-scope .vps-adv-k.target{color:var(--down);background:rgba(26,127,55,.12)}
+.ql-scope .vps-adv-v{flex:1;font-size:12px;color:var(--sub);line-height:1.6}
+.ql-scope .vps-levels{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+@media(max-width:700px){.ql-scope .vps-cols{grid-template-columns:1fr}}
+
+/* ===== 同花顺官方数据 (Fuyao) ===== */
+.ql-scope .ths-panel .ths-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.ql-scope .ths-tab{font-size:13px;padding:5px 12px;border-radius:6px;color:var(--sub);cursor:pointer;border:1px solid transparent;transition:.15s}
+.ql-scope .ths-tab:hover{background:var(--panel2);color:var(--txt)}
+.ql-scope .ths-tab.on{background:rgba(148,102,27,.15);color:#94661b;border-color:rgba(148,102,27,.35);font-weight:600}
+.ql-scope .ths-source{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 11px;border-radius:7px;margin-bottom:10px;font-size:12.5px}
+.ql-scope .ths-source.real{background:rgba(26,127,55,.08);border:1px solid rgba(26,127,55,.28)}
+.ql-scope .ths-source.demo{background:rgba(194,94,0,.08);border:1px solid rgba(194,94,0,.28)}
+.ql-scope .ths-src-badge{font-weight:700}
+.ql-scope .ths-source.real .ths-src-badge{color:var(--down)}
+.ql-scope .ths-source.demo .ths-src-badge{color:#c25e00}
+.ql-scope .ths-src-time{color:var(--muted)}
+.ql-scope .ths-src-note{color:var(--muted);font-size:11.5px}
+.ql-scope .ths-config-btn{margin-left:auto;background:none;border:none;color:#94661b;cursor:pointer;font-size:12px;font-weight:600}
+.ql-scope .ths-config-btn:hover{text-decoration:underline}
+.ql-scope .ths-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:11px}
+.ql-scope .ths-sum-card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-align:center}
+.ql-scope .ths-sum-card .v{font-size:22px;font-weight:800;font-family:monospace;line-height:1.1}
+.ql-scope .ths-sum-card .k{font-size:11.5px;color:var(--muted);margin-top:3px}
+.ql-scope .ths-sum-card.up .v{color:var(--up)}
+.ql-scope .ths-sum-card.down .v{color:var(--down)}
+.ql-scope .ths-sum-card.warn .v{color:#c25e00}
+.ql-scope .ths-two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.ql-scope .ths-block{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0}
+.ql-scope .ths-block-title{font-size:13px;font-weight:700;margin-bottom:7px;color:var(--txt)}
+.ql-scope .ths-block-title small{font-size:11px;color:var(--muted);font-weight:400;margin-left:5px}
+.ql-scope .data-table.compact{font-size:12px}
+.ql-scope .data-table.compact th,.ql-scope .data-table.compact td{padding:5px 7px}
+.ql-scope .code-sm{font-size:11px;color:var(--muted);margin-left:5px;font-family:monospace}
+.ql-scope .board-tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:4px;background:rgba(215,0,21,.12);color:var(--up);font-weight:600}
+.ql-scope .board-tag.high{background:rgba(215,0,21,.25);color:#d70015}
+.ql-scope .reason-cell{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}
+.ql-scope .ladder-grid{display:flex;flex-direction:column;gap:4px}
+.ql-scope .ladder-row{display:flex;align-items:center;gap:9px;font-size:12px;padding:3px 0}
+.ql-scope .ladder-date{width:44px;color:var(--muted);font-family:monospace}
+.ql-scope .ladder-heat{color:var(--line2);letter-spacing:1px;font-size:13px;min-width:60px}
+.ql-scope .ladder-heat.warm{color:#c25e00}
+.ql-scope .ladder-heat.hot{color:var(--up)}
+.ql-scope .ladder-cnt{color:var(--sub);font-size:11.5px}
+.ql-scope .ths-filter-row{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.ql-scope .filter-btn{font-size:12.5px;padding:5px 12px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--sub);cursor:pointer}
+.ql-scope .filter-btn.on{background:rgba(148,102,27,.16);border-color:rgba(148,102,27,.4);color:#94661b;font-weight:600}
+.ql-scope .ths-trade-date{margin-left:auto;color:var(--muted);font-size:12px}
+.ql-scope .rank-badge{font-size:11.5px;color:#8944ab;background:rgba(137,68,171,.12);padding:2px 7px;border-radius:4px}
+.ql-scope .hot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ql-scope .hot-card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 8px;text-align:center;position:relative;min-width:0}
+.ql-scope .hot-rank{position:absolute;top:5px;left:7px;font-size:11px;color:var(--muted);font-family:monospace}
+.ql-scope .hot-name{font-size:13.5px;font-weight:700;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-scope .hot-code{font-size:11px;color:var(--muted);font-family:monospace;margin-top:2px}
+.ql-scope .hot-change{font-size:12.5px;margin-top:5px;font-weight:600;color:var(--muted)}
+.ql-scope .hot-change.up{color:var(--up)}
+.ql-scope .hot-change.down{color:var(--down)}
+.ql-scope .anomaly-list,.ql-scope .news-list{display:flex;flex-direction:column;gap:8px}
+.ql-scope .anomaly-item,.ql-scope .news-item{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.ql-scope .anomaly-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.ql-scope .anomaly-head b{font-size:13.5px}
+.ql-scope .anomaly-tag{font-size:11px;padding:2px 7px;border-radius:4px;background:rgba(215,0,21,.12);color:var(--up)}
+.ql-scope .anomaly-kw{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.ql-scope .kw{font-size:11px;color:#94661b;background:rgba(148,102,27,.1);padding:2px 6px;border-radius:4px}
+.ql-scope .anomaly-content,.ql-scope .news-summary{font-size:12.5px;color:var(--sub);line-height:1.65}
+.ql-scope .news-title{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.ql-scope .news-meta{display:flex;gap:10px;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.ql-scope .news-meta .src{color:#94661b}
+.ql-scope .ths-error{font-size:12.5px;color:var(--up);background:rgba(215,0,21,.08);border:1px solid rgba(215,0,21,.3);border-radius:7px;padding:9px 12px;margin-top:10px}
+.ql-scope .ths-cta{display:flex;gap:12px;align-items:center;margin-top:12px;background:linear-gradient(100deg,rgba(148,102,27,.1),rgba(137,68,171,.06));border:1px solid rgba(148,102,27,.3);border-radius:9px;padding:12px 14px}
+.ql-scope .ths-cta-icon{font-size:24px}
+.ql-scope .ths-cta-text{flex:1;min-width:0}
+.ql-scope .ths-cta-text b{font-size:14px;color:#94661b}
+.ql-scope .ths-cta-text p{font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:3px}
+.ql-scope .ths-cta-btn{flex-shrink:0;background:#94661b;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.ql-scope .ths-cta-btn:hover{background:#94661b}
+
+/* 数据接入配置面板 */
+.ql-scope .ths-conn-card{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:12px}
+.ql-scope .ths-conn-card.on{border-color:rgba(26,127,55,.35)}
+.ql-scope .ths-conn-dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.ql-scope .ths-conn-card.on .ths-conn-dot{background:var(--down);box-shadow:0 0 8px var(--down)}
+.ql-scope .ths-conn-info{flex:1;min-width:0}
+.ql-scope .ths-conn-info b{font-size:14px}
+.ql-scope .ths-conn-info p{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.5}
+.ql-scope .ths-conn-status{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:rgba(107,98,89,.14);color:var(--sub);flex-shrink:0}
+.ql-scope .ths-conn-status.on{background:rgba(26,127,55,.15);color:var(--down)}
+.ql-scope .ths-cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ql-scope .ths-cfg-block{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.ql-scope .ths-cfg-title{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--txt)}
+.ql-scope .ths-cap-list{display:flex;gap:5px;flex-wrap:wrap}
+.ql-scope .ths-cap{font-size:11.5px;padding:3px 8px;border-radius:5px;background:rgba(148,102,27,.1);color:#94661b;border:1px solid rgba(148,102,27,.2)}
+.ql-scope .ths-link-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ql-scope .ths-link-row:last-child{border-bottom:none}
+.ql-scope .ths-link-row span{color:var(--muted);width:64px;flex-shrink:0}
+.ql-scope .ths-link-row code,.ql-scope .ths-steps code{font-size:12px;background:var(--bg);padding:2px 6px;border-radius:4px;color:#8944ab}
+.ql-scope .ths-link-row a{color:#94661b;text-decoration:none}
+.ql-scope .ths-link-row a:hover{text-decoration:underline}
+.ql-scope .ths-link-row button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--sub);border-radius:4px;padding:2px 8px;font-size:11.5px;cursor:pointer}
+.ql-scope .ths-steps{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 15px;margin-bottom:12px}
+.ql-scope .ths-steps ol{margin:0;padding-left:20px}
+.ql-scope .ths-steps li{font-size:12.5px;color:var(--sub);line-height:1.75;margin-bottom:5px}
+.ql-scope .inline-link{color:#94661b;text-decoration:none}
+.ql-scope .ths-security-note{background:rgba(26,127,55,.06);border:1px solid rgba(26,127,55,.25);border-radius:9px;padding:10px 13px;margin-bottom:12px}
+.ql-scope .ths-security-note b{font-size:13px;color:var(--down)}
+.ql-scope .ths-security-note p{font-size:12px;color:var(--sub);line-height:1.7;margin-top:4px}
+.ql-scope .ths-toggle-adv{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;padding:4px 0}
+.ql-scope .ths-toggle-adv:hover{color:var(--txt)}
+.ql-scope .ths-adv{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 13px;margin-top:6px}
+.ql-scope .ths-adv p,.ql-scope .ths-adv li{font-size:12px;color:var(--sub);line-height:1.7}
+.ql-scope .ths-adv ul{padding-left:18px;margin:6px 0}
+.ql-scope .ths-adv-foot{color:var(--muted)!important;margin-top:8px}
+.ql-scope .src-ths{margin-left:6px;font-size:11px;padding:1px 6px;border-radius:10px;background:rgba(194,94,0,.14);color:#c25e00}
+.ql-scope .src-ths.on{background:rgba(26,127,55,.14);color:var(--down)}
+.ql-scope .tool-btn.cyan{border-color:rgba(26,127,55,.4);color:var(--down)}
+@media(max-width:1100px){.ql-scope .hot-grid{grid-template-columns:repeat(4,1fr)}.ql-scope .ths-two-col{grid-template-columns:1fr}}
+@media(max-width:700px){.ql-scope .ths-summary{grid-template-columns:repeat(2,1fr)}.ql-scope .hot-grid{grid-template-columns:repeat(3,1fr)}.ql-scope .ths-cfg-grid{grid-template-columns:1fr}}
+
+/* ===== 主数据源标识 ===== */
+.ql-scope .data-src-badge{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(194,94,0,.14);color:#c25e00;border:1px solid rgba(194,94,0,.3);white-space:nowrap}
+.ql-scope .data-src-badge.ths{background:rgba(26,127,55,.14);color:var(--down);border-color:rgba(26,127,55,.35)}
+
+/* ===== 自选股检索下拉 ===== */
+.ql-scope .add-stock-wrap{position:relative;margin:10px 2px 0}
+.ql-scope .add-stock-wrap .add-stock{margin:0}
+.ql-scope .add-stock-wrap .add-stock input{font-family:inherit}
+.ql-scope .search-dropdown{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:50;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;box-shadow:0 8px 24px rgba(60,45,25,.16);max-height:260px;overflow-y:auto;padding:3px}
+.ql-scope .search-hint{font-size:12px;color:var(--muted);padding:9px 8px;text-align:center}
+.ql-scope .search-item{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+.ql-scope .search-item:hover{background:rgba(148,102,27,.14)}
+.ql-scope .search-item .si-name{flex:1;min-width:0;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-scope .search-item .si-code{font-family:monospace;color:var(--sub);font-size:12px}
+.ql-scope .search-item .si-ex{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+
+/* ===== 基本面与消息面全景 (v4.1) ===== */
+.ql-scope .fund-seg{display:flex;gap:2px;background:var(--bg);border-radius:7px;padding:2px}
+.ql-scope .fund-seg button,.ql-scope .fund-period button{background:none;border:none;color:var(--sub);padding:6px 13px;border-radius:5px;cursor:pointer;font-size:13px;font-family:inherit;white-space:nowrap}
+.ql-scope .fund-seg button.on,.ql-scope .fund-period button.on{background:var(--panel2);color:var(--accent);font-weight:600}
+.ql-scope .fund-val-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}
+.ql-scope .fund-val{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:11px 12px;text-align:center}
+.ql-scope .fv-k{font-size:12.5px;color:var(--muted)}
+.ql-scope .fv-v{font-size:21px;font-weight:800;font-family:monospace;margin:3px 0}
+.ql-scope .fv-s{font-size:12px;color:var(--muted)}
+.ql-scope .fund-sec-head{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--txt);margin:14px 0 9px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.ql-scope .fund-sub{font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+.ql-scope .fund-period{display:flex;gap:2px;background:var(--bg);border-radius:6px;padding:2px;margin-left:auto}
+.ql-scope .fund-overall{background:rgba(148,102,27,.1);border:1px solid rgba(148,102,27,.3);border-radius:8px;padding:11px 14px;font-size:14px;color:var(--txt);line-height:1.7;margin-bottom:10px}
+.ql-scope .fund-periods{color:var(--muted);font-size:12px}
+.ql-scope .fund-interp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ql-scope .fund-interp-card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 13px}
+.ql-scope .fic-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.ql-scope .fic-label{font-size:14px;color:var(--sub);font-weight:600}
+.ql-scope .fic-value{font-size:19px;font-weight:800;font-family:monospace}
+.ql-scope .fic-yoy{font-size:12.5px;font-family:monospace;font-weight:600}
+.ql-scope .fic-text{font-size:13.5px;color:var(--sub);line-height:1.7}
+.ql-scope .fic-badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap;margin-right:6px}
+.ql-scope .fic-badge.good{color:var(--up);background:rgba(215,0,21,.12)}
+.ql-scope .fic-badge.warn{color:var(--amber);background:rgba(194,94,0,.14)}
+.ql-scope .fic-badge.bad{color:var(--down);background:rgba(26,127,55,.12)}
+.ql-scope .fic-badge.neutral{color:var(--sub);background:var(--bg)}
+.ql-scope .fic-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.ql-scope .fund-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ql-scope .fund-group{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+.ql-scope .fg-title{font-size:14px;color:var(--cyan);font-weight:700;margin-bottom:6px}
+.ql-scope .fg-items{display:flex;flex-direction:column;gap:4px}
+.ql-scope .fg-item{display:block;font-size:13px;color:var(--sub);padding:6px 0;border-top:1px dashed var(--line)}
+.ql-scope .fg-item:first-child{border-top:none;padding-top:0}
+.ql-scope .fg-row{display:flex;justify-content:space-between;gap:8px}
+.ql-scope .fg-item b{font-family:monospace;color:var(--txt);font-weight:600}
+.ql-scope .fg-meaning{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:4px}
+.ql-scope .fg-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
+.ql-scope .fund-div-list{display:flex;flex-direction:column;gap:4px}
+.ql-scope .fund-div{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--sub)}
+.ql-scope .fd-date{font-family:monospace;color:var(--muted);width:90px}
+.ql-scope .fd-cash b,.ql-scope .fd-bonus b{color:var(--txt);font-family:monospace;font-size:13.5px}
+/* 消息面 */
+.ql-scope .news-mood-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin-bottom:10px}
+.ql-scope .nm-label{font-size:11px;color:var(--muted)}
+.ql-scope .nm-mood{font-size:13px;font-weight:700;color:var(--txt)}
+.ql-scope .nm-stat{font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.ql-scope .nm-stat.bull{color:var(--up);background:rgba(215,0,21,.12)}
+.ql-scope .nm-stat.bear{color:var(--down);background:rgba(26,127,55,.12)}
+.ql-scope .nm-stat.neutral{color:var(--sub);background:rgba(107,98,89,.14)}
+.ql-scope .news-filter-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ql-scope .news-filter-row button{font-size:11.5px;padding:5px 15px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--sub);cursor:pointer}
+.ql-scope .news-filter-row button.on{background:rgba(148,102,27,.16);border-color:rgba(148,102,27,.4);color:#94661b;font-weight:600}
+.ql-scope .news-sec-head{font-size:14px;font-weight:700;color:var(--txt);margin:14px 0 9px;display:flex;align-items:center;gap:10px}
+.ql-scope .news-list2{display:flex;flex-direction:column;gap:7px}
+.ql-scope .news-card{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:8px;padding:10px 13px}
+.ql-scope .news-card.bull{border-left-color:var(--up)}
+.ql-scope .news-card.bear{border-left-color:var(--down)}
+.ql-scope .news-card.neutral{border-left-color:var(--muted)}
+.ql-scope .nc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ql-scope .nc-badge{font-size:10.5px;font-weight:700;padding:2px 10px;border-radius:20px}
+.ql-scope .nc-badge.bull{color:var(--up);background:rgba(215,0,21,.14)}
+.ql-scope .nc-badge.bear{color:var(--down);background:rgba(26,127,55,.14)}
+.ql-scope .nc-badge.neutral{color:var(--sub);background:rgba(107,98,89,.14)}
+.ql-scope .nc-cat{font-size:11px;color:var(--cyan);font-weight:600}
+.ql-scope .nc-strength{font-size:10.5px;color:var(--muted)}
+.ql-scope .nc-date{font-size:11px;color:var(--muted);font-family:monospace;margin-left:auto}
+.ql-scope .nc-title{font-size:13px;color:var(--txt);font-weight:600;line-height:1.5;margin-bottom:5px}
+.ql-scope .nc-link{color:var(--accent);text-decoration:none;margin-left:6px;font-size:12px}
+.ql-scope .nc-link:hover{text-decoration:underline}
+.ql-scope .nc-interp{font-size:11.5px;color:var(--sub);line-height:1.65}
+.ql-scope .flash-list{display:flex;flex-direction:column;gap:3px}
+.ql-scope .flash-item{display:flex;align-items:baseline;gap:10px;font-size:11.5px;padding:5px 8px;border-bottom:1px solid var(--line)}
+.ql-scope .fi-time{font-family:monospace;color:var(--muted);width:56px;flex-shrink:0}
+.ql-scope .fi-title{flex:1;color:var(--txt);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-scope .fi-src{color:#94661b;font-size:10.5px;flex-shrink:0}
+@media(max-width:1100px){.ql-scope .fund-val-grid{grid-template-columns:repeat(3,1fr)}.ql-scope .fund-interp-grid,.ql-scope .fund-groups{grid-template-columns:repeat(2,1fr)}.ql-scope .api-status{font-size:12px;max-width:32vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+/* 折叠屏/平板：两列卡片时把正文字号再抬一档，避免缩得太小 */
+@media(max-width:1100px) and (min-width:701px){
+  .ql-scope .fic-label{font-size:15px}
+  .ql-scope .fic-value{font-size:21px}
+  .ql-scope .fic-text{font-size:14.5px;line-height:1.75}
+  .ql-scope .fic-desc{font-size:13px;line-height:1.65}
+  .ql-scope .fund-overall{font-size:15px;line-height:1.75}
+  .ql-scope .fg-item{font-size:14px}
+  .ql-scope .fg-meaning{font-size:13px;line-height:1.65}
+  .ql-scope .fg-desc{font-size:12.5px}
+}
+@media(max-width:700px){.ql-scope .fund-val-grid{grid-template-columns:repeat(2,1fr)}.ql-scope .fund-interp-grid,.ql-scope .fund-groups{grid-template-columns:1fr}.ql-scope .fund-seg{margin-left:0!important}}
+
+/* ===== 按板块加入自选 ===== */
+.ql-scope .board-add-btn{display:block;width:calc(100% - 4px);margin:14px 2px 0;background:linear-gradient(135deg,rgba(148,102,27,.2),rgba(0,113,227,.14));border:1px solid rgba(148,102,27,.45);color:var(--cyan);border-radius:8px;padding:9px 10px;cursor:pointer;font-size:14px;font-weight:700;transition:all .15s}
+.ql-scope .board-add-btn:hover{border-color:var(--cyan);background:rgba(0,113,227,.18)}
+.ql-scope .ba-mask{position:fixed;inset:0;background:rgba(36,31,26,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.ql-scope .ba-modal{width:min(940px,96vw);height:min(660px,92vh);background:var(--panel);border:1px solid var(--line2);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(36,31,26,.35);overflow:hidden}
+.ql-scope .ba-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ql-scope .ba-title{font-size:20px;font-weight:800}
+.ql-scope .ba-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.ql-scope .ba-x{background:none;border:none;color:var(--sub);font-size:20px;cursor:pointer;padding:4px 8px}
+.ql-scope .ba-x:hover{color:var(--txt)}
+.ql-scope .ba-body{flex:1;display:flex;min-height:0}
+.ql-scope .ba-left{width:38%;min-width:260px;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px}
+.ql-scope .ba-right{flex:1;display:flex;flex-direction:column;padding:14px;min-width:0}
+.ql-scope .ba-tabs{display:flex;gap:3px;background:var(--bg);border-radius:8px;padding:3px}
+.ql-scope .ba-tabs button{flex:1;background:none;border:none;color:var(--sub);padding:7px 0;border-radius:6px;cursor:pointer;font-size:14px}
+.ql-scope .ba-tabs button.on{background:var(--panel2);color:var(--accent);font-weight:700}
+.ql-scope .ba-search{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 11px;color:var(--txt);font-size:14px;outline:none}
+.ql-scope .ba-search:focus{border-color:var(--accent)}
+.ql-scope .ba-blist{margin-top:10px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.ql-scope .ba-bitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;border:1px solid transparent}
+.ql-scope .ba-bitem:hover{background:var(--panel2)}
+.ql-scope .ba-bitem.on{background:rgba(148,102,27,.16);border-color:rgba(148,102,27,.5)}
+.ql-scope .ba-bname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ql-scope .ba-bchg{font-family:monospace;font-weight:700;flex-shrink:0}
+.ql-scope .ba-hint{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px}
+.ql-scope .ba-empty{margin:auto;text-align:center;color:var(--muted);font-size:15px;line-height:1.9}
+.ql-scope .ba-rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ql-scope .ba-rname{font-size:18px;font-weight:800}
+.ql-scope .ba-rtype{font-size:12px;color:var(--cyan);border:1px solid rgba(0,113,227,.35);padding:1px 8px;border-radius:4px}
+.ql-scope .ba-rchg{font-family:monospace;font-weight:700;font-size:16px}
+.ql-scope .ba-rcount{margin-left:auto;font-size:13px;color:var(--muted)}
+.ql-scope .ba-tools{display:flex;align-items:center;gap:10px;padding:12px 0}
+.ql-scope .ba-all{background:var(--panel2);border:1px solid var(--line2);color:var(--sub);border-radius:7px;padding:7px 14px;cursor:pointer;font-size:14px}
+.ql-scope .ba-all:hover{border-color:var(--accent);color:var(--accent)}
+.ql-scope .ba-picked{font-size:14px;color:var(--cyan);font-weight:600}
+.ql-scope .ba-add{margin-left:auto;background:var(--accent);border:none;color:#fff;border-radius:7px;padding:8px 18px;cursor:pointer;font-size:14px;font-weight:700}
+.ql-scope .ba-add:disabled{opacity:.45;cursor:not-allowed}
+.ql-scope .ba-mlist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.ql-scope .ba-mitem{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;border:1px solid transparent}
+.ql-scope .ba-mitem:hover{background:var(--panel2)}
+.ql-scope .ba-mitem.on{background:rgba(0,113,227,.1);border-color:rgba(0,113,227,.35)}
+.ql-scope .ba-check{width:18px;height:18px;border:1px solid var(--line2);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0}
+.ql-scope .ba-mitem.on .ba-check{background:var(--cyan);border-color:var(--cyan)}
+.ql-scope .ba-mname{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ql-scope .ba-mcode{font-family:monospace;font-size:12px;color:var(--muted)}
+.ql-scope .ba-mchg{font-family:monospace;font-weight:700;width:64px;text-align:right}
+
+/* ===== 四主 tab 改造：技术面子 tab + 数据接入返回栏 ===== */
+.ql-scope .tech-panel{height:100%;display:flex;flex-direction:column;min-height:0}
+.ql-scope .tech-subtabs{display:flex;gap:8px;margin-bottom:10px;flex-shrink:0;flex-wrap:wrap}
+.ql-scope .tech-subtab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 14px;cursor:pointer;transition:.15s;color:var(--sub)}
+.ql-scope .tech-subtab:hover{border-color:var(--accent);color:var(--accent)}
+.ql-scope .tech-subtab.on{background:rgba(148,102,27,.13);border-color:var(--accent);color:var(--accent)}
+.ql-scope .tst-label{font-size:14px;font-weight:700;white-space:nowrap}
+.ql-scope .tst-desc{font-size:11px;color:var(--muted);opacity:.85}
+.ql-scope .tech-subtab.on .tst-desc{color:var(--accent);opacity:.85}
+.ql-scope .tech-subbody{flex:1;min-height:0;overflow-y:auto}
+.ql-scope .bcfg-bar{display:flex;flex-direction:column;gap:8px;padding:4px 8px}
+.ql-scope .bcfg-title{font-size:12px;color:var(--accent);font-weight:700;line-height:1.5}
+.ql-scope .bcfg-bar .btn-outline{font-size:12px;padding:5px 8px;width:100%}
+
+/* =====================================================================
+   多端适配：平板（≤1024px）与手机（≤760px，含华为 Pura X 等折叠屏）
+   目标：不缩放、不横向溢出；字号整体放大；自选列表改为抽屉；底部四 tab 改横向顶栏
+   ===================================================================== */
+.ql-scope .side-toggle{display:none;background:var(--panel2);border:1px solid var(--line2);color:var(--txt);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:34px}
+.ql-scope .side-toggle:hover,.ql-scope .side-toggle:active{border-color:var(--accent);color:var(--accent)}
+.ql-scope .side-mask{display:none}
+.ql-scope .side-actions{display:flex;align-items:center;gap:6px}
+.ql-scope .side-close{display:none}
+
+@media (max-width:1024px) and (min-width:761px){
+  .ql-scope .sidebar{width:176px;padding:12px 8px}
+  .ql-scope .toolbar{height:auto;min-height:46px;padding:6px 14px;gap:10px;flex-wrap:wrap}
+  .ql-scope .bottom{height:44vh;min-height:300px}
+  .ql-scope .chart-area{min-height:220px}
+}
+
+@media (max-width:760px){
+  .ql-scope,.ql-scope{height:auto;overflow-x:hidden;overflow-y:auto;-webkit-text-size-adjust:100%}
+  .ql-scope{font-size:16px}
+  .ql-scope .app{height:auto;min-height:100vh;min-height:100dvh}
+
+  /* 顶栏精简 */
+  .ql-scope .topbar{height:46px;padding:0 12px;gap:8px}
+  .ql-scope .logo{font-size:17px;gap:7px;flex-shrink:0}
+  .ql-scope .logo span{display:inline;font-size:16px}
+  .ql-scope .logo .mark{width:24px;height:24px;font-size:14px;border-radius:6px}
+  .ql-scope .top-tag{display:none}
+  .ql-scope .api-status{margin-left:auto;font-size:12px;max-width:56vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .ql-scope .avatar{display:none}
+
+  /* 主体改为自然文档流，整页纵向滚动 */
+  .ql-scope .main{display:block;overflow:visible}
+  .ql-scope .content{overflow:visible}
+
+  /* 自选列表 → 左侧抽屉 */
+  .ql-scope .sidebar{display:block;position:fixed;top:0;left:0;bottom:0;width:min(84vw,330px);z-index:120;
+    transform:translateX(-105%);transition:transform .22s ease;border-right:1px solid var(--line2);
+    border-radius:0 14px 14px 0;padding:14px 12px 28px;overflow-y:auto;background:var(--panel);
+    box-shadow:0 0 40px rgba(36,31,26,.25)}
+  .ql-scope .sidebar.open{transform:translateX(0)}
+  .ql-scope .side-mask{display:block;position:fixed;inset:0;background:rgba(36,31,26,.42);z-index:110}
+  .ql-scope .side-toggle{display:inline-flex;align-items:center;gap:4px}
+  .ql-scope .side-close{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--sub);font-size:16px;line-height:1;cursor:pointer;padding:0}
+  .ql-scope .side-title{font-size:13.5px;padding:0 4px 8px}
+  .ql-scope .side-refresh{width:30px;height:30px;font-size:19px}
+  .ql-scope .stock-item{padding:11px 8px;border-radius:9px;gap:8px;margin-bottom:5px}
+  .ql-scope .stock-item .info{flex:1;min-width:0}
+  .ql-scope .stock-item .nm{font-size:16px}
+  .ql-scope .stock-item .cd{font-size:12.5px}
+  .ql-scope .stock-item .pr{font-size:16px}
+  .ql-scope .stock-item .ch{font-size:12.5px}
+  .ql-scope .stock-del{display:inline-flex;position:static;transform:none;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1;flex-shrink:0;margin-left:2px;padding:0}
+  .ql-scope .board-add-btn{width:100%;margin:12px 0 0;padding:11px 10px;font-size:15px}
+  .ql-scope .add-stock-wrap{margin:10px 0 0}
+  .ql-scope .add-stock input{font-size:16px;padding:10px 10px}
+  .ql-scope .add-stock button{font-size:17px;padding:0 14px;min-width:44px}
+  .ql-scope .search-dropdown{max-height:300px}
+  .ql-scope .search-item{font-size:15px;padding:10px 8px}
+  .ql-scope .search-hint{font-size:13px}
+  .ql-scope .source-box{font-size:13.5px;margin:0;line-height:1.7}
+  .ql-scope .source-box small{font-size:12.5px}
+  .ql-scope .snapshot-time{font-size:12px}
+
+  /* 工具栏：自动换行、按钮与字号加大 */
+  .ql-scope .toolbar{height:auto;padding:8px 10px;gap:8px;flex-wrap:wrap}
+  .ql-scope .sym-title{gap:6px}
+  .ql-scope .sym-title .nm{font-size:18px}
+  .ql-scope .sym-title .cd{font-size:12px}
+  .ql-scope .quote .p{font-size:20px}
+  .ql-scope .quote .c{font-size:14px}
+  .ql-scope .tool-sep{display:none}
+  .ql-scope .periods{padding:2px}
+  .ql-scope .periods button{font-size:14px;padding:6px 10px;min-height:32px}
+  .ql-scope .tool-btn{font-size:14px;padding:7px 11px;min-height:34px}
+
+  /* K 线图区 */
+  .ql-scope .chart-area{flex:none;height:clamp(280px,64vw,360px);margin:8px 8px 6px;padding:4px;border-radius:12px}
+
+  /* 底部面板：左侧竖 tab → 顶部横向 tab 栏；内容随整页滚动 */
+  .ql-scope .bottom{height:auto;flex-direction:column;flex-shrink:0;border-top:1px solid var(--line)}
+  .ql-scope .btabs{width:100%;display:flex;border-right:none;border-bottom:1px solid var(--line);padding:0;
+    overflow-x:auto;position:sticky;top:0;z-index:20;background:var(--panel);flex-shrink:0}
+  .ql-scope .btab{flex:1;min-width:76px;text-align:center;padding:13px 6px;font-size:15px;border-left:none;
+    border-bottom:2px solid transparent;background:var(--panel);white-space:nowrap}
+  .ql-scope .btab.active{border-left:none;border-bottom-color:var(--accent);background:rgba(148,102,27,.06)}
+  .ql-scope .bcfg-bar{flex-direction:row;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;gap:8px}
+  .ql-scope .bcfg-title{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ql-scope .bcfg-bar .btn-outline{width:auto;font-size:13px;padding:7px 10px;flex-shrink:0}
+  .ql-scope .bcontent{padding:12px 12px 30px;overflow:visible}
+  .ql-scope .panel-content{height:auto;min-height:120px}
+  .ql-scope .empty-hint{padding:30px 0;font-size:15px;height:auto!important}
+  .ql-scope .toast{bottom:18px;max-width:92vw;font-size:14.5px;padding:10px 16px;z-index:200}
+
+  /* 通用标题 / 指标卡 */
+  .ql-scope .control-row{gap:8px;margin-bottom:10px}
+  .ql-scope .ifind-title{font-size:16px}
+  .ql-scope .api-badge{font-size:12px}
+  .ql-scope .snapshot{font-size:12px}
+  .ql-scope .btn-outline{font-size:14px;padding:8px 12px;min-height:36px}
+  .ql-scope .data-src-badge{font-size:12.5px}
+  .ql-scope .metric-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .ql-scope .metric{padding:11px 12px}
+  .ql-scope .metric .k{font-size:13px}
+  .ql-scope .metric .v{font-size:20px}
+  .ql-scope .ai-grid{grid-template-columns:1fr}
+  .ql-scope .ai-card{padding:13px 14px}
+  .ql-scope .ai-card h4{font-size:15.5px}
+  .ql-scope .ai-card p{font-size:14.5px;line-height:1.75}
+  .ql-scope .ai-card .kv{font-size:13px}
+  .ql-scope .ai-card .kv b{font-size:15px}
+  .ql-scope .foot-note{font-size:14px;line-height:1.8;margin-top:14px}
+
+  /* 技术面：子 tab 与图表 */
+  .ql-scope .tech-panel{height:auto;display:block}
+  .ql-scope .tech-subtabs{gap:8px;margin-bottom:10px}
+  .ql-scope .tech-subtab{padding:8px 12px;flex:1 1 auto;min-width:104px}
+  .ql-scope .tst-label{font-size:15px}
+  .ql-scope .tst-desc{font-size:12px}
+  .ql-scope .tech-subbody{overflow:visible;min-height:0}
+  .ql-scope .ind-toolbar{gap:8px}
+  .ql-scope .ind-label{font-size:13px}
+  .ql-scope .ind-tabs{overflow-x:auto;max-width:100%}
+  .ql-scope .ind-tabs button{font-size:13.5px;padding:7px 10px;white-space:nowrap}
+  .ql-scope .ind-chart{height:230px}
+
+  /* 多指标共振 */
+  .ql-scope .resonance-card{flex-direction:column;gap:12px;padding:13px 14px}
+  .ql-scope .res-left{width:100%;min-width:0;border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:10px}
+  .ql-scope .res-title{font-size:12.5px}
+  .ql-scope .res-score{font-size:36px}
+  .ql-scope .res-unit{font-size:15px}
+  .ql-scope .res-stance{font-size:17px}
+  .ql-scope .res-meta{font-size:13px}
+  .ql-scope .gauge-labels{font-size:12px}
+  .ql-scope .dim-tab{font-size:14px;padding:7px 10px}
+  .ql-scope .dim-tab .rd-sig{font-size:12px}
+  .ql-scope .explain-box{padding:10px 12px}
+  .ql-scope .ex-head{flex-wrap:wrap;gap:6px}
+  .ql-scope .ex-dim{font-size:16px}
+  .ql-scope .ex-sig{font-size:13px}
+  .ql-scope .ex-weight{font-size:12px}
+  .ql-scope .ex-hint{font-size:12px}
+  .ql-scope .ex-row{flex-direction:column;gap:4px;margin-bottom:8px}
+  .ql-scope .ex-tag{width:auto;align-self:flex-start;padding:3px 9px;font-size:12px;margin-top:0}
+  .ql-scope .ex-text{width:100%;font-size:15px;line-height:1.7}
+  .ql-scope .res-detail-grid{grid-template-columns:1fr;gap:6px}
+  .ql-scope .res-detail{font-size:14px;padding:9px 10px 9px 20px}
+  .ql-scope .rd-sig{font-size:12.5px}
+  .ql-scope .rd-text{font-size:13.5px;line-height:1.65}
+
+  /* 量价换手 */
+  .ql-scope .vp-top{flex-wrap:wrap;gap:8px}
+  .ql-scope .vp-metric{flex:1 1 calc(50% - 8px);min-width:120px;padding:10px 12px}
+  .ql-scope .vp-metric.wide{flex:1 1 100%}
+  .ql-scope .vpm-k{font-size:13px}
+  .ql-scope .vpm-v{font-size:24px}
+  .ql-scope .vpm-sub{font-size:13px}
+  .ql-scope .vp-body{flex-direction:column;height:auto;gap:10px}
+  .ql-scope .vp-chart{flex:none;height:270px;width:100%}
+  .ql-scope .vp-side{width:100%;padding:11px 12px;overflow:visible}
+  .ql-scope .vp-side-title{font-size:14px}
+  .ql-scope .vp-bar-row{font-size:14px;gap:8px}
+  .ql-scope .vp-bar-label{width:68px}
+  .ql-scope .vp-bar-num{width:22px;font-size:13px}
+  .ql-scope .vp-tip{font-size:13px;line-height:1.7}
+  .ql-scope .vp-strategy{padding:12px 13px}
+  .ql-scope .vps-situation{font-size:14.5px;line-height:1.75}
+  .ql-scope .vps-cols{grid-template-columns:1fr}
+  .ql-scope .vps-col-title{font-size:13.5px}
+  .ql-scope .vps-cause-t{font-size:14.5px}
+  .ql-scope .vps-cause-x{font-size:14px;line-height:1.7}
+  .ql-scope .vps-action{font-size:18px}
+  .ql-scope .vps-adv-k{width:56px;font-size:12.5px}
+  .ql-scope .vps-adv-v{font-size:14px;line-height:1.7}
+  .ql-scope .vps-levels{font-size:12.5px}
+
+  /* 筹码峰 */
+  .ql-scope .chip-top{gap:8px}
+  .ql-scope .chip-metric{flex:1 1 calc(50% - 8px);min-width:110px;padding:10px 12px}
+  .ql-scope .cm-k{font-size:13px}
+  .ql-scope .cm-v{font-size:22px}
+  .ql-scope .cm-v.sm{font-size:15px}
+  .ql-scope .chip-body{flex-direction:column;height:auto;gap:10px}
+  .ql-scope .chip-chart{flex:none;height:300px;width:100%}
+  .ql-scope .chip-side{width:100%;padding:11px 12px;overflow:visible}
+  .ql-scope .chip-legend{font-size:13.5px;gap:6px}
+  .ql-scope .chip-read-title{font-size:14px}
+  .ql-scope .chip-read p{font-size:14.5px;line-height:1.75}
+  .ql-scope .chip-tip{font-size:12.5px;line-height:1.6}
+  .ql-scope .mf-block{padding:12px 13px}
+  .ql-scope .mf-grid{grid-template-columns:repeat(2,1fr)}
+  .ql-scope .mf-explain{grid-template-columns:1fr}
+  .ql-scope .mf-behavior{font-size:13px}
+  .ql-scope .peak-badge{font-size:13.5px;padding:4px 11px}
+  .ql-scope .peak-pattern{font-size:13px;padding:4px 10px}
+  .ql-scope .peak-metric{padding:9px 10px}
+  .ql-scope .pc-rank{font-size:12.5px;padding:2px 7px}
+  .ql-scope .pc-price{font-size:19px}
+  .ql-scope .pc-side{font-size:12.5px;padding:2px 7px}
+  .ql-scope .pc-meta{font-size:13px;line-height:1.65}
+  .ql-scope .peak-mig{font-size:14px;flex-direction:column;gap:3px;padding:9px 11px}
+  .ql-scope .peak-mig-k{font-size:13px}
+
+  /* 基本面 */
+  .ql-scope .fund-sec-head{font-size:17px;flex-wrap:wrap;gap:8px}
+  .ql-scope .fund-sub{font-size:13px}
+  .ql-scope .fund-period button,.ql-scope .fund-seg button{font-size:14px;padding:8px 12px}
+  .ql-scope .fund-val-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .ql-scope .fund-val{padding:11px 8px}
+  .ql-scope .fv-k{font-size:14px}
+  .ql-scope .fv-v{font-size:24px}
+  .ql-scope .fv-s{font-size:13px}
+  .ql-scope .fund-overall{font-size:15px;line-height:1.8;padding:11px 13px}
+  .ql-scope .fund-interp-grid{grid-template-columns:1fr;gap:9px}
+  .ql-scope .fund-interp-card{padding:11px 12px}
+  .ql-scope .fic-label{font-size:15px}
+  .ql-scope .fic-value{font-size:21px}
+  .ql-scope .fic-yoy{font-size:13.5px}
+  .ql-scope .fic-text{font-size:15px;line-height:1.8}
+  .ql-scope .fic-desc{font-size:13.5px;line-height:1.7;margin-top:7px;padding-top:7px}
+  .ql-scope .fic-badge{font-size:12.5px;padding:2px 8px}
+  .ql-scope .fund-groups{grid-template-columns:1fr;gap:9px}
+  .ql-scope .fund-group{padding:11px 12px}
+  .ql-scope .fg-title{font-size:15px}
+  .ql-scope .fg-item{font-size:14.5px;padding:8px 0}
+  .ql-scope .fg-meaning{font-size:13.5px;line-height:1.7;margin-top:5px}
+  .ql-scope .fg-desc{font-size:13px;line-height:1.65}
+  .ql-scope .fund-div{font-size:14px;flex-wrap:wrap;gap:4px 14px;padding:9px 11px}
+  .ql-scope .fd-date{width:auto;font-size:13.5px}
+  .ql-scope .fd-cash b,.ql-scope .fd-bonus b{font-size:15px}
+
+  /* 消息面 */
+  .ql-scope .news-mood-bar{gap:8px;padding:10px 12px}
+  .ql-scope .nm-label{font-size:13px}
+  .ql-scope .nm-mood{font-size:15px}
+  .ql-scope .nm-stat{font-size:13px;padding:3px 10px}
+  .ql-scope .news-filter-row button{font-size:13.5px;padding:7px 14px}
+  .ql-scope .news-sec-head{font-size:16px;flex-wrap:wrap;gap:6px}
+  .ql-scope .news-list2{gap:9px}
+  .ql-scope .news-card{padding:11px 12px}
+  .ql-scope .nc-badge{font-size:12px;padding:3px 10px}
+  .ql-scope .nc-cat{font-size:13px}
+  .ql-scope .nc-strength{font-size:12px}
+  .ql-scope .nc-date{font-size:12px}
+  .ql-scope .nc-title{font-size:15px;line-height:1.6}
+  .ql-scope .nc-link{font-size:13.5px}
+  .ql-scope .nc-interp{font-size:14.5px;line-height:1.75}
+  .ql-scope .flash-item{font-size:13.5px;gap:6px;align-items:flex-start;padding:7px 4px}
+  .ql-scope .fi-time{width:44px;font-size:12.5px}
+  .ql-scope .fi-title{white-space:normal;line-height:1.55}
+  .ql-scope .fi-src{font-size:11.5px}
+
+  /* AI 三面合一解读 */
+  .ql-scope .live-badge{font-size:12.5px;padding:4px 10px}
+  .ql-scope .ail-headline{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 14px}
+  .ql-scope .ail-score{min-width:0;text-align:left;display:flex;align-items:baseline;gap:8px}
+  .ql-scope .ail-score-num{font-size:38px}
+  .ql-scope .ail-score-label{margin-top:0;font-size:12.5px}
+  .ql-scope .ail-stance{font-size:17px}
+  .ql-scope .ail-headline-text p{font-size:15px;line-height:1.75}
+  .ql-scope .ail-sections{grid-template-columns:1fr;gap:10px}
+  .ql-scope .ail-sec{padding:12px 13px}
+  .ql-scope .ail-sec-title{font-size:15.5px}
+  .ql-scope .ail-sec-p{font-size:15px;line-height:1.75}
+  .ql-scope .ail-bullet{font-size:14px;line-height:1.7}
+  .ql-scope .ail-bridge{padding:11px 12px}
+  .ql-scope .ail-bridge-txt{font-size:14px;line-height:1.7}
+  .ql-scope .ail-bridge-txt b{font-size:15px}
+
+  /* 数据接入配置 */
+  .ql-scope .ths-conn-card{padding:11px 12px;gap:10px}
+  .ql-scope .ths-conn-info b{font-size:15px}
+  .ql-scope .ths-conn-info p{font-size:13.5px}
+  .ql-scope .ths-conn-status{font-size:12px;padding:4px 9px}
+  .ql-scope .ths-cfg-grid{grid-template-columns:1fr;gap:9px}
+  .ql-scope .ths-cfg-block{padding:11px 12px}
+  .ql-scope .ths-cfg-title{font-size:14.5px}
+  .ql-scope .ths-cap{font-size:12.5px;padding:4px 8px}
+  .ql-scope .ths-link-row{font-size:13.5px;flex-wrap:wrap;gap:5px;padding:7px 0}
+  .ql-scope .ths-link-row span{width:66px}
+  .ql-scope .ths-link-row code,.ql-scope .ths-steps code{font-size:12.5px}
+  .ql-scope .ths-link-row button{font-size:12.5px;padding:4px 9px}
+  .ql-scope .ths-steps{padding:11px 12px 11px 14px}
+  .ql-scope .ths-steps li{font-size:13.5px;line-height:1.75}
+  .ql-scope .ths-security-note{padding:11px 12px}
+  .ql-scope .ths-security-note b{font-size:14.5px}
+  .ql-scope .ths-security-note p{font-size:13px;line-height:1.7}
+  .ql-scope .ths-toggle-adv{font-size:13px}
+  .ql-scope .ths-adv p,.ql-scope .ths-adv li{font-size:13px;line-height:1.7}
+
+  /* 按板块加入自选弹窗：左右栏改上下堆叠 */
+  .ql-scope .ba-mask{padding:10px}
+  .ql-scope .ba-modal{width:100%;height:min(92dvh,780px);border-radius:12px}
+  .ql-scope .ba-head{padding:12px 14px}
+  .ql-scope .ba-title{font-size:17px}
+  .ql-scope .ba-sub{font-size:12.5px}
+  .ql-scope .ba-body{flex-direction:column}
+  .ql-scope .ba-left{width:100%;min-width:0;max-height:42%;border-right:none;border-bottom:1px solid var(--line);padding:10px 12px}
+  .ql-scope .ba-right{padding:10px 12px}
+  .ql-scope .ba-tabs button{padding:9px 0;font-size:14px}
+  .ql-scope .ba-search{font-size:16px;padding:9px 11px}
+  .ql-scope .ba-bitem{font-size:15px;padding:10px}
+  .ql-scope .ba-rhead{padding-bottom:8px;gap:7px}
+  .ql-scope .ba-rname{font-size:16.5px}
+  .ql-scope .ba-rchg{font-size:15px}
+  .ql-scope .ba-rcount{font-size:12.5px}
+  .ql-scope .ba-tools{gap:8px;padding:9px 0;flex-wrap:wrap}
+  .ql-scope .ba-all{font-size:14px;padding:7px 12px}
+  .ql-scope .ba-picked{font-size:13px}
+  .ql-scope .ba-add{font-size:15px;padding:9px 16px}
+  .ql-scope .ba-mitem{font-size:15px;padding:10px 8px}
+  .ql-scope .ba-mcode{font-size:12px}
+  .ql-scope .ba-mchg{width:58px;font-size:14px}
+  .ql-scope .ba-hint,.ql-scope .ba-empty{font-size:14.5px}
+}
+
+/* 超窄屏（折叠屏外屏等 ≤380px） */
+@media (max-width:380px){
+  .ql-scope .topbar .api-status{display:none}
+  .ql-scope .bcontent{padding:10px 9px 28px}
+  .ql-scope .chart-area{height:270px;margin:6px}
+  .ql-scope .toolbar{padding:7px 8px;gap:6px}
+  .ql-scope .btab{font-size:14.5px;padding:12px 4px;min-width:70px}
+  .ql-scope .fund-val-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .ql-scope .fv-v{font-size:20px}
+}
+
+/* ===== 形态与关键位 ===== */
+.ql-scope .pattern-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.ql-scope .pattern-metric{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;min-width:0}
+.ql-scope .pattern-metric>span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.ql-scope .pattern-metric>b{display:block;font-size:23px;line-height:1.25;font-family:monospace}
+.ql-scope .pattern-metric>small{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:5px}
+.ql-scope .pattern-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(220px,.8fr);gap:12px}
+.ql-scope .pattern-chart-box{border:1px solid var(--line);border-radius:9px;background:var(--panel);overflow:hidden;min-width:0}
+.ql-scope .pattern-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 11px;padding:9px 11px 2px;font-size:12px;color:var(--sub);line-height:1.5}
+.ql-scope .pat-leg-title{font-weight:700;color:var(--txt);margin-right:auto}
+.ql-scope .pattern-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ql-scope .pattern-legend b{font-family:monospace;font-size:12.5px}
+.ql-scope .pat-sup,.ql-scope .pat-res{display:inline-block;width:14px;height:0;border-top:2px dashed #1a7f37}
+.ql-scope .pat-res{border-top-color:#d70015}
+.ql-scope .pat-mark,.ql-scope .pattern-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;flex-shrink:0}
+.ql-scope .pattern-chart{height:310px;width:100%;min-width:0}
+.ql-scope .pattern-side{border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:13px}
+.ql-scope .pattern-side-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.ql-scope .pattern-side-title:not(:first-child){margin-top:16px}
+.ql-scope .pattern-divergence{padding:10px 11px;border-radius:7px;background:var(--panel);border-left:3px solid var(--muted)}
+.ql-scope .pattern-divergence.up{border-left-color:var(--up)}.ql-scope .pattern-divergence.down{border-left-color:var(--down)}
+.ql-scope .pattern-divergence b{font-size:14px}.ql-scope .pattern-divergence p,.ql-scope .pattern-help{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:6px}
+.ql-scope .pattern-help strong{color:var(--txt)}
+.ql-scope .pattern-section-title{font-size:14px;font-weight:700;margin:15px 0 9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ql-scope .pattern-section-title span{font-size:11.5px;color:var(--muted);font-weight:400}
+.ql-scope .pattern-events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ql-scope .pattern-event{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:11px 12px}
+.ql-scope .pattern-event-head{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+.ql-scope .pattern-event-head b{font-size:14px;margin-right:auto}
+.ql-scope .pattern-event-head span{font-size:11px;white-space:nowrap}
+.ql-scope .pattern-event-head .pattern-num{font-size:10.5px;color:#fff;margin-right:0}
+.ql-scope .pattern-event-date{font-size:11px;color:var(--muted);margin-top:4px;font-family:monospace}
+.ql-scope .pattern-event p{font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:7px}
+.ql-scope .pattern-empty{padding:18px;border:1px dashed var(--line2);border-radius:8px;color:var(--muted);font-size:13px;text-align:center}
+
+.ql-scope .etf-tech-note{margin:12px 0 0;border-left:3px solid var(--accent);background:rgba(148,102,27,.06)}
+
+/* ===== 分项指标图：17 项指标分组（v5.2） ===== */
+.ql-scope .ind-groups{display:flex;flex-direction:column;gap:5px;margin:2px 0 9px}
+.ql-scope .ind-group{display:flex;align-items:flex-start;gap:7px}
+.ql-scope .ind-group-name{flex:0 0 30px;font-size:11.5px;color:var(--muted);padding-top:6px;font-weight:600}
+.ql-scope .ind-group .ind-tabs{flex:1;flex-wrap:wrap;gap:3px}
+/* 指标说明：全称 + 用途 + 读法 */
+.ql-scope .ind-guide{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin:0 0 9px}
+.ql-scope .ind-guide-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.ql-scope .ind-guide-head b{font-size:15px;color:var(--accent)}
+.ql-scope .ind-guide-head span{font-size:12.5px;color:var(--sub)}
+.ql-scope .ind-guide-purpose{display:flex;align-items:flex-start;gap:9px}
+.ql-scope .ind-guide-purpose strong{flex-shrink:0;font-size:12px;color:var(--cyan);padding-top:1px}
+.ql-scope .ind-guide-purpose p{font-size:13px;color:var(--txt);line-height:1.7}
+.ql-scope .ind-desc{margin-top:9px;font-size:12.5px;color:var(--sub);line-height:1.65;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 12px}
+.ql-scope .ind-desc b{color:var(--txt);margin-right:4px}
+@media (max-width:760px){
+  .ql-scope .ind-group-name{flex:0 0 32px;font-size:12.5px;padding-top:8px}
+  .ql-scope .ind-group{gap:6px}
+  .ql-scope .ind-groups{gap:7px;margin-bottom:10px}
+  .ql-scope .ind-group .ind-tabs{gap:4px}
+  .ql-scope .ind-guide{padding:11px 12px}
+  .ql-scope .ind-guide-head{gap:7px}
+  .ql-scope .ind-guide-head b{font-size:16px}
+  .ql-scope .ind-guide-head span{font-size:13.5px}
+  .ql-scope .ind-guide-purpose{flex-direction:column;gap:4px}
+  .ql-scope .ind-guide-purpose strong{font-size:13px}
+  .ql-scope .ind-guide-purpose p{font-size:14.5px;line-height:1.75}
+  .ql-scope .ind-desc{font-size:13.5px;line-height:1.75;padding:9px 12px}
+}
+
+@media (max-width:760px){
+  .ql-scope .pattern-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .ql-scope .pattern-metric{padding:10px 11px}
+  .ql-scope .pattern-metric>span{font-size:12.5px}
+  .ql-scope .pattern-metric>b{font-size:22px}
+  .ql-scope .pattern-metric>small{font-size:12px}
+  .ql-scope .pattern-layout{grid-template-columns:1fr;gap:10px}
+  .ql-scope .pattern-legend{gap:6px 9px;padding:10px 10px 2px;font-size:12.5px}
+  .ql-scope .pat-leg-title{width:100%;margin-right:0}
+  .ql-scope .pattern-chart{height:320px}
+  .ql-scope .pattern-side{padding:12px}
+  .ql-scope .pattern-side-title{font-size:14px}
+  .ql-scope .pattern-divergence b{font-size:15px}
+  .ql-scope .pattern-divergence p,.ql-scope .pattern-help{font-size:13.5px;line-height:1.75}
+  .ql-scope .pattern-events{grid-template-columns:1fr;gap:8px}
+  .ql-scope .pattern-event{padding:12px}
+  .ql-scope .pattern-event-head b{font-size:15px}
+  .ql-scope .pattern-event p{font-size:13.5px;line-height:1.75}
+  .ql-scope .pattern-empty{font-size:13.5px;line-height:1.7}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .ql-scope .pattern-events{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 共振评分：17 项指标分组投票 */
+.ql-scope .res-dim-groups{display:flex;flex-direction:column;gap:5px}
+.ql-scope .res-dim-group{display:flex;align-items:flex-start;gap:7px}
+.ql-scope .rdg-name{flex:0 0 28px;font-size:11.5px;color:var(--muted);font-weight:700;padding-top:6px}
+.ql-scope .res-dim-group .res-dim-tabs{flex:1}
+.ql-scope .res-dim-group .rd-dot{display:none}
+@media (max-width:760px){
+  .ql-scope .rdg-name{flex:0 0 32px;font-size:12.5px;padding-top:8px}
+  .ql-scope .res-dim-groups{gap:7px}
+}
+
+
+/* 嵌入 ChainLens 后扣除 ChainLens 顶栏 56px，避免双滚动条 */
+@media (min-width:761px){
+  .ql-scope .app{height:calc(100vh - 56px);height:calc(100dvh - 56px)}
+}

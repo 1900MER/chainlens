@@ -1,0 +1,26 @@
+# 密钥与本地配置（切勿提交 API Key）
+.env
+.env.*
+!.env.example
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+*.log
+
+# 运行时数据缓存（首次运行自动生成）
+backend/data/*_cache.*
+backend/data/*.pkl
+backend/data/market_universe.json
+backend/data/window_metrics_cache.json
+backend/data/period_returns_cache.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
