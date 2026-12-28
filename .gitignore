@@ -18,6 +18,7 @@ frontend/dist/
 backend/data/*_cache.*
 backend/data/*.pkl
 backend/data/market_universe.json
+backend/data/etf_universe.json
 backend/data/window_metrics_cache.json
 backend/data/period_returns_cache.json
 
